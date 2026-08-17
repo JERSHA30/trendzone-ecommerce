@@ -1,0 +1,266 @@
+/* ================= NAVBAR ================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 30px;
+
+  background-color: lightgrey;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ================= LOGO ================= */
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+
+  background: linear-gradient(
+    90deg,
+    #ffd700,
+    #ff8c00,
+    #ffffff
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  cursor: pointer;
+}
+
+/* ================= SEARCH BAR ================= */
+
+
+
+.navbar input:focus {
+  transform: scale(1.03);
+}
+
+/* ================= NAV LINKS ================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Gradient Links */
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+
+  background: linear-gradient(
+    90deg,
+    #ff6a00,
+    #ff00cc,
+    #00c6ff,
+    #7f00ff
+  );
+
+  background-size: 300%;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  transition: 0.4s ease;
+
+  position: relative;
+}
+
+/* Hover Effect */
+
+.nav-links a:hover {
+  transform: translateY(-3px);
+
+  filter: drop-shadow(
+    0 0 8px rgba(255,255,255,0.5)
+  );
+}
+
+/* Underline Animation */
+
+.nav-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -4px;
+
+  width: 0;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #ff6a00,
+    #ff00cc,
+    #00c6ff
+  );
+
+  border-radius: 10px;
+
+  transition: 0.4s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+
+  cursor: pointer;
+
+  font-size: 17px;
+  font-weight: bold;
+
+  background: linear-gradient(
+    90deg,
+    #ff6a00,
+    #ff00cc,
+    #00c6ff,
+    #7f00ff
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dropdown-content {
+  display: none;
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  background: #444;
+  min-width: 220px;
+
+  padding: 12px;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  z-index: 1000;
+}
+
+.dropdown:hover .dropdown-content {
+  display: grid;
+}
+.dropdown-content a {
+  display: block;
+
+  padding: 10px;
+
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.dropdown-content a:hover {
+  background:white(255,255,255,0.08);
+
+  border-radius: 8px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .dropdown-content {
+    position: static;
+    margin-top: 10px;
+  }
+}
+.search-box{
+  position: relative;
+  width: 500px;
+}
+
+.search-box input{
+  width: 100%;
+  padding: 14px 70px 14px 20px;
+
+  border: none;
+  border-radius: 50px;
+
+  font-size: 18px;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.search-icon{
+  position: absolute;
+
+  right: 8px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2
+  );
+
+  color: white;
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.search-icon:hover{
+  transform: translateY(-50%) scale(1.1);
+
+  box-shadow:
+    0 0 15px rgba(102,126,234,0.6);
+
+  background: linear-gradient(
+    135deg,
+    #764ba2,
+    #667eea
+  );
+}
